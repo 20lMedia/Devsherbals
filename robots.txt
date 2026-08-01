@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Sitemap Index Location
+Sitemap: https://devsherbals.com/sitemap.xml
