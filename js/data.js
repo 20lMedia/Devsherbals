@@ -192,7 +192,7 @@ const PRODUCTS = [
   },
   {
     id: "mix-009",
-    name: "Sprouted Sathu Maavu Health Mix",
+    name: "Sprouted Health Mix",
     subtitle: "Maximum Bio-Available Sprouted Grain Powder",
     category: "Health Mixes",
     price: 240.00,
@@ -206,7 +206,8 @@ const PRODUCTS = [
     ingredients: "Sprouted Ragi, Sprouted Green Gram, Sprouted Wheat, Sprouted Bajra, Roasted Chana, Nutmeg, Cardamom.",
     size: "500g Glass Jar",
     weights: [
-      { weight: "250g", price: 110.00 },
+      { weight: "250g", price: 130.00 },
+      { weight: "500g", price: 200.00 },
     ],
     dosage: "Mix 2 tbsp with warm water/milk, cook for 5 mins for a delicious creamy porridge.",
     inStock: true,
@@ -419,8 +420,8 @@ const PRODUCTS = [
     ingredients: "100% Unpolished Organic Black Rice.",
     size: "1kg Eco Pouch",
     weights: [
-      { weight: "250g", price: 110.00 },
-      { weight: "500g", price: 200.00 },
+      { weight: "250g", price: 130.00 },
+      { weight: "500g", price: 250.00 },
     ],
     dosage: "Soak 4-6 hours, pressure cook with 1:3 water ratio.",
     inStock: true,
