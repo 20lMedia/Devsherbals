@@ -45,7 +45,7 @@ const PRODUCTS = [
     ingredients: "Finger Millet (Ragi), Pearl Millet (Kambu), Sorghum, Green Gram, Roasted Gram, Almonds, Cashews, Cardamom.",
     size: "500g Eco Pouch",
     weights: [
-      { weight: "250g", price: 110.00 },
+      { weight: "500g", price: 140.00 },
     ],
     dosage: "Mix 2 tbsp with warm water or milk, cook on medium heat while stirring until thick.",
     inStock: true,
@@ -69,6 +69,7 @@ const PRODUCTS = [
     size: "400g Eco Pouch",
     weights: [
       { weight: "250g", price: 110.00 },
+      { weight: "500g", price: 200.00 },
     ],
     dosage: "Boil 2 tbsp in 250ml water for 5 minutes, garnish with fresh coriander.",
     inStock: true,
@@ -114,7 +115,7 @@ const PRODUCTS = [
     ingredients: "Foxtail Millet, Little Millet, Kodo Millet, Barnyard Millet, Urad Dal, Fenugreek, Salt.",
     size: "400g Eco Pack",
     weights: [
-      { weight: "400g", price: 120.00 },
+      { weight: "400g", price: 150.00 },
     ],
     dosage: "Mix 1 cup flour with 1 cup water & 2 tbsp curd, rest for 10 mins, pour on hot tawa.",
     inStock: true,
@@ -138,6 +139,7 @@ const PRODUCTS = [
     size: "500g Pouch",
     weights: [
       { weight: "250g", price: 110.00 },
+      { weight: "500g", price: 200.00 },
     ],
     dosage: "Mix 2 tbsp with water or milk, simmer for 5 mins until fragrant.",
     inStock: true,
@@ -206,7 +208,7 @@ const PRODUCTS = [
     ingredients: "Sprouted Ragi, Sprouted Green Gram, Sprouted Wheat, Sprouted Bajra, Roasted Chana, Nutmeg, Cardamom.",
     size: "500g Glass Jar",
     weights: [
-      { weight: "250g", price: 130.00 },
+      { weight: "250g", price: 110.00 },
       { weight: "500g", price: 200.00 },
     ],
     dosage: "Mix 2 tbsp with warm water/milk, cook for 5 mins for a delicious creamy porridge.",
@@ -216,7 +218,7 @@ const PRODUCTS = [
   },
   {
     id: "mix-010",
-    name: "Traditional Herbal Health Mix",
+    name: "Traditional Roasted Herbal Health Mix",
     subtitle: "Restorative Herbal Blend",
     category: "Health Mixes",
     price: 210.00,
@@ -230,7 +232,7 @@ const PRODUCTS = [
     ingredients: "Heritage Grains, Sukku (Dry Ginger), Thippili (Long Pepper), Cardamom, Omam (Carom Seeds).",
     size: "400g Pouch",
     weights: [
-      { weight: "2kg", price: 350.00 },
+      { weight: "2kg", price: 400.00 },
     ],
     dosage: "Cook 2 tbsp in warm water, add jaggery or honey for a comforting wellness drink.",
     inStock: true,
@@ -487,6 +489,7 @@ const PRODUCTS = [
     ingredients: "Dried Red Chili, Coriander Seeds, Toor Dal, Mustard Seeds, Fenugreek, Cumin, Fennel, Black Pepper, Turmeric, Asafoetida.",
     size: "500g Pouch",
     weights: [
+      { weight: "250g", price: 130.00 },
       { weight: "500g", price: 250.00 },
     ],
     dosage: "Add 2-3 tsp while cooking sambar, puli kulambu, or vegetable curries according to spice preference.",
@@ -532,13 +535,13 @@ const PRODUCTS = [
     badgeColor: "red",
     image: "assets/mix/Black rice.webp",
     description: "Ancient royal rice (Karuppu Kavuni) abundant in anthocyanin antioxidants, dietary fiber, and a satisfying nutty aroma. Ideal for sweet pongal or savory rice.",
-    ingredients: "100% Unpolished Organic Black Rice.",
+    ingredients: "100% Unpolished Organic Black Rice Mix.",
     size: "250g Eco Pouch",
     weights: [
       { weight: "250g", price: 130.00 },
       { weight: "500g", price: 250.00 },
     ],
-    dosage: "Soak 4-6 hours, pressure cook with 1:3 water ratio.",
+    dosage: "",
     inStock: true,
     stockCount: 40,
     featured: true
@@ -559,7 +562,7 @@ const PRODUCTS = [
     ingredients: "100% Organic Pearl Millet (Kambu / Bajra).",
     size: "250g Eco Pouch",
     weights: [
-      { weight: "250g", price: 110.00 },
+      { weight: "500g", price: 60.00 },
     ],
     dosage: "Use to prepare Kambu Koozh (millet porridge drink) or mix into flatbread dough.",
     inStock: true,
@@ -605,7 +608,7 @@ const PRODUCTS = [
     ingredients: "100% Stone-Ground Organic Ragi (Finger Millet).",
     size: "250g Eco Pouch",
     weights: [
-      { weight: "250g", price: 110.00 },
+      { weight: "500g", price: 60.00 },
     ],
     dosage: "Whisk into water/milk for morning malt, or add 30% to dosa and roti batters.",
     inStock: true,
