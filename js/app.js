@@ -34,28 +34,62 @@ function updateCopyrightYear() {
   });
 }
 
+let lastCartBadgeCount = null;
+let lastWishlistBadgeCount = null;
+let scrollRevealObserver = null;
+
+function triggerPop(el, className = "pop") {
+  if (!el) return;
+  el.classList.remove(className);
+  void el.offsetWidth;
+  el.classList.add(className);
+}
+
+function initHeaderScroll() {
+  const header = document.querySelector(".site-header");
+  if (!header) return;
+  const onScroll = () => {
+    header.classList.toggle("scrolled", window.scrollY > 24);
+  };
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+}
+
 function initScrollAnimations() {
-  if (!("IntersectionObserver" in window)) return;
+  const targets = document.querySelectorAll(
+    ".product-card, .feature-item, .page-banner, .section-header, .toolbar-wrapper, .footer-col, #about .hero-visual, #about .hero-content"
+  );
 
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("is-visible");
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.05, rootMargin: "0px 0px -20px 0px" });
+  if (!("IntersectionObserver" in window)) {
+    targets.forEach(target => target.classList.add("is-visible"));
+    return;
+  }
 
-  const targets = document.querySelectorAll(".product-card, .feature-item, .page-banner, .hero-content, .hero-card-frame");
+  if (!scrollRevealObserver) {
+    scrollRevealObserver = new IntersectionObserver((entries) => {
+      let staggerIdx = 0;
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const delay = Math.min(staggerIdx * 55, 330);
+          entry.target.style.setProperty("--reveal-delay", `${delay}ms`);
+          entry.target.classList.add("is-visible");
+          scrollRevealObserver.unobserve(entry.target);
+          staggerIdx++;
+        }
+      });
+    }, { threshold: 0.05, rootMargin: "0px 0px -20px 0px" });
+  }
+
   targets.forEach(target => {
     if (!target.classList.contains("is-visible")) {
       target.classList.add("reveal-on-scroll");
-      observer.observe(target);
+      scrollRevealObserver.observe(target);
     }
   });
 }
 
 function mainInit() {
+  initHeaderScroll();
   initCategories();
   renderProducts();
   setupEventListeners();
@@ -312,6 +346,7 @@ function setupEventListeners() {
         const cardPriceEl = document.getElementById(`card-price-${id}`);
         if (cardPriceEl && !isNaN(price)) {
           cardPriceEl.textContent = `₹${price.toFixed(2)}`;
+          triggerPop(cardPriceEl, "price-updated");
         }
       }
       return;
@@ -487,7 +522,10 @@ function openQuickView(productId) {
   const qvMainPriceEl = document.getElementById("qv-main-price");
 
   const updateQVPriceDisplay = () => {
-    if (qvMainPriceEl) qvMainPriceEl.textContent = `₹${selectedVariant.price.toFixed(2)}`;
+    if (qvMainPriceEl) {
+      qvMainPriceEl.textContent = `₹${selectedVariant.price.toFixed(2)}`;
+      triggerPop(qvMainPriceEl, "price-updated");
+    }
     if (qvPriceEl) qvPriceEl.textContent = (selectedVariant.price * qty).toFixed(2);
   };
 
@@ -535,6 +573,10 @@ function updateCartUI() {
   if (cartBadge) {
     cartBadge.textContent = totals.itemCount;
     cartBadge.style.display = totals.itemCount > 0 ? "inline-flex" : "none";
+    if (lastCartBadgeCount !== null && totals.itemCount !== lastCartBadgeCount && totals.itemCount > 0) {
+      triggerPop(cartBadge, "pop");
+    }
+    lastCartBadgeCount = totals.itemCount;
   }
 
   // Drawer Items Container
@@ -604,6 +646,10 @@ function updateWishlistBadge() {
   const count = auraCart.wishlist.length;
   badge.textContent = count;
   badge.style.display = count > 0 ? "inline-flex" : "none";
+  if (lastWishlistBadgeCount !== null && count !== lastWishlistBadgeCount && count > 0) {
+    triggerPop(badge, "pop");
+  }
+  lastWishlistBadgeCount = count;
 }
 
 function openWishlistModal() {
